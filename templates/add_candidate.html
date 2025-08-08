@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>候補者追加</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>採用管理システム</h1>
+        {% include '_messages.html' %}
+        <nav>
+            <ul>
+                <li><a href="/">候補者一覧</a></li>
+                <li><a href="/add">候補者追加</a></li>
+                <li><a href="/summary">サマリー</a></li>
+                <li><a href="/analysis">分析</a></li>
+            </ul>
+        </nav>
+        <h2>候補者追加</h2>
+        <form action="/add" method="post">
+            <label for="氏名">氏名:<span class="required">*</span></label>
+            <input type="text" id="氏名" name="氏名" required><br><br>
+
+            <label for="応募日">応募日 (YYYY-MM-DD):<span class="required">*</span></label>
+            <input type="date" id="応募日" name="応募日" required><br><br>
+
+            <label for="応募チャネル">応募チャネル:</label>
+            <select id="応募チャネル" name="応募チャネル">
+                {% for option in dropdown_options['応募チャネル'] %}
+                <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <label for="募集職種">募集職種:</label>
+            <select id="募集職種" name="募集職種">
+                {% for option in dropdown_options['募集職種'] %}
+                <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <label for="希望勤務地域">希望勤務地域:</label>
+            <select id="希望勤務地域" name="希望勤務地域">
+                {% for option in dropdown_options['希望勤務地域'] %}
+                <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <label for="備考">備考:</label>
+            <textarea id="備考" name="備考" rows="4" cols="50"></textarea><br><br>
+
+            <input type="submit" value="候補者を追加">
+        </form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        flatpickr("#応募日", {
+            dateFormat: "Y-m-d",
+            locale: "ja" // 日本語化
+        });
+    </script>
+</body>
+</html>

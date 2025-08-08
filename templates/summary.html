@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>採用管理サマリー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>採用管理システム</h1>
+        {% include '_messages.html' %}
+        <nav>
+            <ul>
+                <li><a href="/">候補者一覧</a></li>
+                <li><a href="/add">候補者追加</a></li>
+                <li><a href="/summary">サマリー</a></li>
+                <li><a href="/analysis">分析</a></li>
+            </ul>
+        </nav>
+        <h2>全体進捗サマリー</h2>
+
+        <h3>採用ファネル</h3>
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>プロセス名</th>
+                    <th>総人数</th>
+                    <th>合格者(承諾者)数</th>
+                    <th>不合格者数</th>
+                    <th>移行率 (合格者数/総人数)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for process, data in summary_data.items() %}
+                <tr>
+                    <td>{{ process }}</td>
+                    <td>{{ data['総人数'] }}</td>
+                    <td>{{ data['合格者数'] }}</td>
+                    <td>{{ data['不合格者数'] }}</td>
+                    <td>{{ "{:.2f}%".format(data['移行率']) if data['移行率'] is not none else '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h3>面接予約状況</h3>
+        <p>現在の未予約者数: {{ interview_status['未予約者数'] }}</p>
+        <p>直近1週間で予約完了人数: {{ interview_status['直近1週間で予約完了人数'] }}</p>
+
+        <h3>累計入社承諾者数</h3>
+        <p>{{ total_accepted_offers }} 名</p>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>候補者編集</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>採用管理システム</h1>
+        {% include '_messages.html' %}
+        <nav>
+            <ul>
+                <li><a href="/">候補者一覧</a></li>
+                <li><a href="/add">候補者追加</a></li>
+                <li><a href="/summary">サマリー</a></li>
+                <li><a href="/analysis">分析</a></li>
+            </ul>
+        </nav>
+        <h2>候補者編集 (ID: {{ candidate['候補者ID'] }})</h2>
+        <form action="/edit/{{ candidate['候補者ID'] }}" method="post">
+            {% for header in headers %}
+                {% if header != '候補者ID' %}
+                    <label for="{{ header }}">{{ header }}:{% if header in required_fields %}<span class="required">*</span>{% endif %}</label>
+                    {% if header == '応募チャネル' or header == '募集職種' or header == '希望勤務地域' %}
+                        <select id="{{ header }}" name="{{ header }}">
+                            {% for option in dropdown_options[header] %}
+                                <option value="{{ option }}" {% if candidate[header] == option %}selected{% endif %}>{{ option }}</option>
+                            {% endfor %}
+                        </select><br><br>
+                    {% elif header == '現在のステータス' %}
+                        <select id="{{ header }}" name="{{ header }}">
+                            {% for option in dropdown_options[header] %}
+                                <option value="{{ option }}" {% if candidate[header] == option %}selected{% endif %}>{{ option }}</option>
+                            {% endfor %}
+                        </select><br><br>
+                    {% elif '合否' in header %}
+                        <select id="{{ header }}" name="{{ header }}">
+                            {% for option in dropdown_options['合否'] %}
+                                <option value="{{ option }}" {% if candidate[header] == option %}selected{% endif %}>{{ option }}</option>
+                            {% endfor %}
+                        </select><br><br>
+                    {% elif header == '内定ステータス' %}
+                        <select id="{{ header }}" name="{{ header }}">
+                            {% for option in dropdown_options[header] %}
+                                <option value="{{ option }}" {% if candidate[header] == option %}selected{% endif %}>{{ option }}</option>
+                            {% endfor %}
+                        </select><br><br>
+                    {% elif '日' in header or '期限' in header %}
+                        <input type="date" id="{{ header }}" name="{{ header }}" value="{{ candidate[header] }}" class="datepicker"><br><br>
+                    {% elif header == '備考' %}
+                        <textarea id="{{ header }}" name="{{ header }}" rows="4" cols="50">{{ candidate[header] }}</textarea><br><br>
+                    {% else %}
+                        <input type="text" id="{{ header }}" name="{{ header }}" value="{{ candidate[header] }}"><br><br>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+            <input type="submit" value="更新">
+        </form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ja.js"></script>
+    <script>
+        flatpickr(".datepicker", {
+            dateFormat: "Y-m-d",
+            locale: "ja" // 日本語化
+        });
+    </script>
+</body>
+</html>

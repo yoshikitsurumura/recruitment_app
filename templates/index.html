@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>採用管理システム</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>採用管理システム</h1>
+        {% include '_messages.html' %}
+        <nav>
+            <ul>
+                <li><a href="/">候補者一覧</a></li>
+                <li><a href="/add">候補者追加</a></li>
+                <li><a href="/summary">サマリー</a></li>
+                <li><a href="/analysis">分析</a></li>
+            </ul>
+            </ul>
+            </ul>
+        </nav>
+        <h2>候補者一覧</h2>
+        <div class="filter-sort-controls">
+            <form action="/" method="get" class="filter-form">
+                <label for="status_filter">ステータスで絞り込み:</label>
+                <select id="status_filter" name="status_filter">
+                    <option value="すべて" {% if selected_status == "すべて" %}selected{% endif %}>すべて</option>
+                    {% for option in dropdown_options['現在のステータス'] %}
+                    <option value="{{ option }}" {% if selected_status == option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+                <input type="submit" value="絞り込む">
+            </form>
+
+            <form action="/" method="get" class="sort-form">
+                <label for="sort_by">並び替え:</label>
+                <select id="sort_by" name="sort_by">
+                    <option value="応募日" {% if sort_by == "応募日" %}selected{% endif %}>応募日</option>
+                    <option value="氏名" {% if sort_by == "氏名" %}selected{% endif %}>氏名</option>
+                    <option value="現在のステータス" {% if sort_by == "現在のステータス" %}selected{% endif %}>現在のステータス</option>
+                </select>
+                <select id="sort_order" name="sort_order">
+                    <option value="asc" {% if sort_order == "asc" %}selected{% endif %}>昇順</option>
+                    <option value="desc" {% if sort_order == "desc" %}selected{% endif %}>降順</option>
+                </select>
+                <input type="submit" value="並び替える">
+            </form>
+        </div>
+        <div class="table-responsive">
+            <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>氏名</th>
+                    <th>応募日</th>
+                    <th>応募チャネル</th>
+                    <th>募集職種</th>
+                    <th>希望勤務地域</th>
+                    <th>現在のステータス</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for candidate in candidates %}
+                <tr>
+                    <td>{{ candidate['候補者ID'] }}</td>
+                    <td>{{ candidate['氏名'] }}</td>
+                    <td>{{ candidate['応募日'] }}</td>
+                    <td>{{ candidate['応募チャネル'] }}</td>
+                    <td>{{ candidate['募集職種'] }}</td>
+                    <td>{{ candidate['希望勤務地域'] }}</td>
+                    <td>{{ candidate['現在のステータス'] }}</td>
+                    <td>
+                        <a href="/edit/{{ candidate['候補者ID'] }}">編集</a> |
+                        <a href="/delete/{{ candidate['候補者ID'] }}" onclick="return confirm('本当にこの候補者を削除しますか？');">削除</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
